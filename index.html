@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08352A">
+<title>WHOPO Kuala Lumpur 2026 - Doubles Player Registration &amp; Consent Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1512; --ink-2:#3C4744; --muted:#6C7A76;
+  --paper:#F7F3EA; --card:#FFFFFF; --line:#E4DED1; --line-2:#F0EBE1;
+  --green:#08352A; --green-2:#0E4A3B; --volt:#C9F24D; --volt-2:#B6DE33;
+  --red:#C0392B; --blue:#1B6FD6;
+  --shadow:0 1px 2px rgba(14,21,18,.05), 0 8px 24px -12px rgba(14,21,18,.18);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:96px;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+header.hero{
+  background:
+    radial-gradient(1000px 320px at 88% -30%, rgba(201,242,77,.18), transparent 60%),
+    linear-gradient(160deg,#0B3F32 0%, var(--green) 55%, #061F19 100%);
+  color:#fff; padding:22px 0 26px; position:relative; overflow:hidden;
+}
+header.hero::after{
+  content:""; position:absolute; right:-70px; top:-70px; width:230px; height:230px;
+  border:1.5px solid rgba(255,255,255,.13); border-radius:50%;
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:800;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--volt); margin:0 0 10px;
+}
+.kicker svg{width:13px;height:13px;flex:none}
+h1{font-size:23px; line-height:1.22; font-weight:800; margin:0 0 6px; letter-spacing:-.01em}
+.sub{font-size:13.5px; color:rgba(255,255,255,.72); margin:0 0 16px}
+.chips{display:flex; flex-wrap:wrap; gap:7px}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16);
+  color:#fff; padding:6px 10px; border-radius:999px; white-space:nowrap;
+}
+.chip svg{width:12px;height:12px;opacity:.85;flex:none}
+.chip.live{background:rgba(201,242,77,.16);border-color:rgba(201,242,77,.4);color:var(--volt)}
+
+/* ---------- progress ---------- */
+.progress-outer{position:sticky; top:0; z-index:30; background:rgba(247,243,234,.92);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:9px 0 10px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px}
+.step-now{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green-2)}
+.step-name{font-size:12px;color:var(--muted);font-weight:600;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar > i{display:block;height:100%;width:14%;background:linear-gradient(90deg,var(--green-2),var(--volt));
+  border-radius:99px;transition:width .28s ease}
+
+/* ---------- cards / steps ---------- */
+main{padding-top:16px}
+.step{display:none; animation:in .24s ease}
+.step.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:18px 16px;margin-bottom:14px}
+.card.tight{padding:14px 16px}
+h2.sec{font-size:17.5px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+p.sec-help{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.rule{height:1px;background:var(--line-2);margin:12px 0 16px}
+.note{font-size:13px;color:var(--ink-2);background:#FBF8F1;border:1px dashed var(--line);
+  border-radius:10px;padding:11px 12px;line-height:1.5;margin:0 0 14px}
+.note b{color:var(--ink)}
+
+/* ---------- event details panel ---------- */
+.card.ev{background:#F4FBF7;border-color:#BFE3D4}
+.card.ev h2.sec{margin-bottom:4px}
+.ev-list{margin:6px 0 12px}
+.ev-row{display:flex;gap:14px;justify-content:space-between;align-items:baseline;
+  padding:7px 0;border-bottom:1px dashed var(--line-2);font-size:14px}
+.ev-row:last-child{border-bottom:0}
+.ev-row dt{color:var(--muted);font-weight:600;flex:none}
+.ev-row dd{margin:0;text-align:right;font-weight:600;color:var(--ink);word-break:break-word}
+.ev-notes{margin:0;padding-left:19px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.ev-notes li{margin-bottom:5px}
+.ev-notes li:last-child{margin-bottom:0}
+
+/* ---------- fields ---------- */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+label.lab,.lab{display:block;font-size:14.5px;font-weight:700;margin:0 0 7px;line-height:1.35}
+.req{color:var(--red);font-weight:800;margin-left:2px}
+.opt{color:var(--muted);font-weight:600;font-size:12.5px;margin-left:4px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;min-height:52px;
+  transition:border-color .15s, box-shadow .15s}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#A9B2AF}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green-2);
+  box-shadow:0 0 0 3.5px rgba(14,74,59,.13)}
+.field.err input,.field.err textarea,.field.err select{
+  border-color:var(--red);box-shadow:0 0 0 3.5px rgba(192,57,43,.1)}
+.field.err .opts{border:1.5px solid var(--red);border-radius:12px;padding:9px;
+  box-shadow:0 0 0 3.5px rgba(192,57,43,.1)}
+.msg{display:none;font-size:12.5px;font-weight:600;color:var(--red);margin:6px 0 0}
+.field.err .msg{display:block}
+
+/* ---------- option cards ---------- */
+.opts{display:flex;flex-direction:column;gap:9px;border:0;padding:0;margin:0}
+.opt-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s;
+  position:relative}
+.opt-row:hover{border-color:#CFC7B6}
+.opt-row input{position:absolute;opacity:0;width:1px;height:1px}
+.mark{width:21px;height:21px;flex:none;margin-top:1px;border:1.5px solid #C3BBA9;background:#fff;
+  display:grid;place-items:center;transition:all .15s}
+.opt-row.radio .mark{border-radius:50%}
+.opt-row.check .mark{border-radius:6px}
+.mark svg{width:12px;height:12px;opacity:0;transform:scale(.6);transition:all .15s;color:var(--green)}
+.opt-row.radio .mark::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);
+  opacity:0;transition:opacity .15s}
+.opt-row input:checked ~ .mark{border-color:var(--green);background:#EAF6F1}
+.opt-row input:checked ~ .mark svg{opacity:1;transform:none}
+.opt-row.radio input:checked ~ .mark::after{opacity:1}
+.opt-row:has(input:checked){border-color:var(--green);background:#F4FBF7}
+.opt-text{font-size:14.5px;line-height:1.45;font-weight:600}
+.opt-text small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
+
+/* ---------- terms ---------- */
+.term{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;background:#fff}
+.term h3{margin:0 0 5px;font-size:14px;font-weight:800}
+.term p{margin:0;font-size:13.5px;line-height:1.58;color:var(--ink-2)}
+
+/* ---------- review ---------- */
+.review{background:#FBF9F4;border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0 0 4px}
+.review details{border-bottom:1px solid var(--line-2);padding:10px 0}
+.review details:last-child{border-bottom:0}
+.review summary{cursor:pointer;font-size:14px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.review summary::-webkit-details-marker{display:none}
+.review summary::after{content:"+";color:var(--muted);font-weight:800}
+.review details[open] summary::after{content:"\2212"}
+.rv{font-size:13.5px;margin:9px 0 2px}
+.rv div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed var(--line-2)}
+.rv div:last-child{border-bottom:0}
+.rv b{font-weight:600;color:var(--muted);flex:none}
+.rv span{text-align:right;font-weight:600;word-break:break-word}
+
+/* ---------- nav ---------- */
+nav.foot{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(247,243,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom))}
+nav.foot .inner{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
+button{font:inherit;font-weight:800;border-radius:12px;cursor:pointer;transition:transform .12s,filter .15s}
+button:active{transform:translateY(1px)}
+.btn-back{flex:none;background:#fff;border:1.5px solid var(--line);color:var(--ink-2);
+  padding:0 18px;height:52px;font-size:14.5px;display:none}
+.btn-next{flex:1;background:var(--volt);border:0;color:var(--green);height:52px;font-size:16px;
+  box-shadow:0 6px 18px -8px rgba(8,53,42,.5)}
+.btn-next:hover{filter:brightness(1.05)}
+.btn-next[disabled]{opacity:.5;cursor:not-allowed}
+.foot-note{max-width:680px;margin:8px auto 0;font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- success ---------- */
+.done{text-align:center;padding:8px 4px 4px}
+.tick{width:66px;height:66px;border-radius:50%;background:#EAF6F1;border:1.5px solid #BFE3D4;
+  display:grid;place-items:center;margin:0 auto 16px;color:var(--green)}
+.tick svg{width:32px;height:32px}
+.done h2{margin:0 0 6px;font-size:21px;font-weight:800}
+.done p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
+.refbox{background:var(--green);color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.refbox small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px}
+.refbox strong{font-size:22px;font-weight:800;letter-spacing:.02em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.next-list{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.next-list h4{margin:0 0 9px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--green-2)}
+.next-list ol{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.6}
+.next-list li{margin-bottom:6px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;width:100%;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink);height:52px;border-radius:12px;
+  font-weight:800;font-size:15px;text-decoration:none}
+.wa svg{width:18px;height:18px;color:#25D366}
+.hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important}
+footer.copy{text-align:center;font-size:11.5px;color:var(--muted);padding:18px 14px 26px;line-height:1.6}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="5"/></svg>
+      World Heritage Oldtown Pickleball Open
+    </p>
+    <h1>WHOPO Kuala Lumpur 2026</h1>
+    <p class="sub">Doubles Player Registration &amp; Consent Form</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>20 December 2026</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8:00 AM</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12A7 7 0 0 0 5 10c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Ampang Racquet Club (ARC), Kuala Lumpur</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Closes 15 Dec 2026</span>
+      <span class="chip live" id="kapasiti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Registration open</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-outer">
+  <div class="wrap">
+    <div class="progress-top">
+      <span class="step-now" id="langkah">Step 1 of 7</span>
+      <span class="step-name" id="namaLangkah">Registration &amp; doubles pairing</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <form id="borang" novalidate autocomplete="on">
+  <input class="hp" type="text" name="website" id="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+
+  <!-- ============ STEP 1 ============ -->
+  <section class="step active" data-step="1" data-nama="Registration &amp; doubles pairing">
+    <div class="card ev">
+      <h2 class="sec">Mixed Doubles &mdash; event details</h2>
+      <p class="sec-help">Please read these details and the eligibility rules before you register.</p>
+      <dl class="ev-list">
+        <div class="ev-row"><dt>Date</dt><dd>Sunday, 20 December 2026</dd></div>
+        <div class="ev-row"><dt>Time</dt><dd>8:00 AM</dd></div>
+        <div class="ev-row"><dt>Venue</dt><dd>Ampang Racquet Club (ARC), Lorong Damai 5, Kampung Datuk Keramat, 55000 Kuala Lumpur</dd></div>
+        <div class="ev-row"><dt>Entry fee</dt><dd>Early bird RM120 per team until 12 December 2026, 6:00 PM; RM180 per team afterwards. Solo player: RM100.</dd></div>
+        <div class="ev-row"><dt>Registration closes</dt><dd>15 December 2026</dd></div>
+        <div class="ev-row"><dt>Category</dt><dd>Mixed Doubles</dd></div>
+        <div class="ev-row"><dt>Eligibility</dt><dd>Open to all players with DUPR below 3.0 and combined DUPR &lt; 5.599</dd></div>
+        <div class="ev-row"><dt>Maximum individual DUPR</dt><dd>3.0</dd></div>
+      </dl>
+      <ul class="ev-notes">
+        <li>Registration is confirmed only upon full payment.</li>
+        <li>Teams will be officially confirmed after payment verification.</li>
+        <li>Entry fees are strictly non-refundable, except in the event of cancellation by the organiser.</li>
+        <li>The organiser reserves the right to accept or decline any entry.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="sec">1. Registration and doubles pairing</h2>
+      <p class="sec-help">Tell us how you are entering. This takes about 4 minutes and your progress is kept as you go.</p>
+
+      <div class="field" data-field="status">
+        <span class="lab">Registration status<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="status" value="Complete pair (2 players)" required>
+            <span class="mark"></span><span class="opt-text">Complete pair (2 players)</span></label>
+          <label class="opt-row radio"><input type="radio" name="status" value="Solo player requesting partner allocation">
+            <span class="mark"></span><span class="opt-text">Solo player requesting partner allocation</span></label>
+        </div>
+        <p class="msg">Please choose one option.</p>
+      </div>
+
+      <div class="field" data-field="kategori">
+        <span class="lab">Competition category / division<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="kategori" value="Novice/Beginner" required>
+            <span class="mark"></span><span class="opt-text">Novice/Beginner</span></label>
+          <label class="opt-row radio"><input type="radio" name="kategori" value="Lower Intermediate">
+            <span class="mark"></span><span class="opt-text">Lower Intermediate</span></label>
+        </div>
+        <p class="msg">Please choose one option.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section class="step" data-step="2" data-nama="Player 1 (Primary contact)">
+    <div class="card">
+      <h2 class="sec">2. Player 1 (Primary contact)</h2>
+      <p class="sec-help">The organiser will contact Player 1 first, so please use details you check often.</p>
+
+      <div class="field" data-field="p1_nama">
+        <label class="lab" for="p1_nama">Player 1: Full name<span class="req">*</span></label>
+        <input type="text" id="p1_nama" name="p1_nama" required placeholder="As per your identity document">
+        <p class="msg">Please enter the full name.</p>
+      </div>
+      <div class="field" data-field="p1_ic">
+        <label class="lab" for="p1_ic">Player 1: NRIC / Passport no.<span class="req">*</span></label>
+        <input type="text" id="p1_ic" name="p1_ic" required placeholder="e.g. 900101-14-5555 or passport no.">
+        <p class="msg">Please enter your NRIC or passport number.</p>
+      </div>
+      <div class="field" data-field="p1_negara">
+        <label class="lab" for="p1_negara">Player 1: Country / Nationality<span class="req">*</span></label>
+        <input type="text" id="p1_negara" name="p1_negara" required placeholder="Example: Malaysia, Japan, United Kingdom">
+        <p class="msg">Please enter your nationality.</p>
+      </div>
+      <div class="field" data-field="p1_dob">
+        <label class="lab" for="p1_dob">Player 1: Date of birth<span class="req">*</span></label>
+        <input type="date" id="p1_dob" name="p1_dob" required>
+        <p class="msg">Please enter a valid date of birth.</p>
+      </div>
+      <div class="field" data-field="p1_tel">
+        <label class="lab" for="p1_tel">Player 1: Mobile / WhatsApp<span class="req">*</span></label>
+        <input type="tel" id="p1_tel" name="p1_tel" required inputmode="tel" placeholder="0123456789">
+        <p class="hint">Include country code if outside Malaysia. Example: 0123456789</p>
+        <p class="msg">Please enter a valid phone number (8 to 15 digits).</p>
+      </div>
+      <div class="field" data-field="p1_email">
+        <label class="lab" for="p1_email">Player 1: Email<span class="req">*</span></label>
+        <input type="email" id="p1_email" name="p1_email" required inputmode="email" placeholder="name@example.com">
+        <p class="msg">Please enter a valid email address.</p>
+      </div>
+      <div class="field" data-field="p1_ec_nama">
+        <label class="lab" for="p1_ec_nama">Player 1: Emergency contact name<span class="req">*</span></label>
+        <input type="text" id="p1_ec_nama" name="p1_ec_nama" required placeholder="Someone we can call">
+        <p class="msg">Please enter an emergency contact name.</p>
+      </div>
+      <div class="field" data-field="p1_ec_tel">
+        <label class="lab" for="p1_ec_tel">Player 1: Emergency contact phone<span class="req">*</span></label>
+        <input type="tel" id="p1_ec_tel" name="p1_ec_tel" required inputmode="tel" placeholder="0123456789">
+        <p class="msg">Please enter a valid emergency contact number.</p>
+      </div>
+      <div class="field" data-field="p1_health">
+        <label class="lab" for="p1_health">Player 1: Relevant health condition or allergy affecting safe participation <span class="opt">optional</span></label>
+        <textarea id="p1_health" name="p1_health" placeholder="Leave blank if none"></textarea>
+      </div>
+      <div class="field" data-field="pekerjaan">
+        <span class="lab">Player 1: Employment info <span class="opt">optional</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="pekerjaan" value="Private">
+            <span class="mark"></span><span class="opt-text">Private (company)</span></label>
+          <label class="opt-row radio"><input type="radio" name="pekerjaan" value="Government">
+            <span class="mark"></span><span class="opt-text">Government (ministry / department)</span></label>
+        </div>
+        <p class="hint">If you are employed, choose the sector you work in. You can leave it blank.</p>
+      </div>
+      <div class="field" data-field="pekerjaan_nama" id="medanPekerjaan" style="display:none">
+        <label class="lab" id="labPekerjaan" for="pekerjaan_nama">Name of company</label>
+        <input type="text" id="pekerjaan_nama" name="pekerjaan_nama" placeholder="Example: Qoratech Studio Sdn Bhd">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 ============ -->
+  <section class="step" data-step="3" data-nama="Player 2 (Doubles partner)">
+    <div class="card">
+      <h2 class="sec">3. Player 2 (Doubles partner)</h2>
+      <p class="sec-help">If Player 2 is not yet available, leave this page blank and request partner allocation in the next section.</p>
+      <div class="note" id="notaP2" style="display:none"><b>You selected a complete pair.</b> Please fill in Player 2's details below as well.</div>
+
+      <div class="field" data-field="p2_nama">
+        <label class="lab" for="p2_nama">Player 2: Full name <span class="opt">optional</span></label>
+        <input type="text" id="p2_nama" name="p2_nama" placeholder="As per their identity document">
+      </div>
+      <div class="field" data-field="p2_ic">
+        <label class="lab" for="p2_ic">Player 2: NRIC / Passport no. <span class="opt">optional</span></label>
+        <input type="text" id="p2_ic" name="p2_ic" placeholder="e.g. 900101-14-5555 or passport no.">
+      </div>
+      <div class="field" data-field="p2_negara">
+        <label class="lab" for="p2_negara">Player 2: Country / Nationality <span class="opt">optional</span></label>
+        <input type="text" id="p2_negara" name="p2_negara" placeholder="Example: Malaysia, Japan, United Kingdom">
+      </div>
+      <div class="field" data-field="p2_dob">
+        <label class="lab" for="p2_dob">Player 2: Date of birth <span class="opt">optional</span></label>
+        <input type="date" id="p2_dob" name="p2_dob">
+      </div>
+      <div class="field" data-field="p2_tel">
+        <label class="lab" for="p2_tel">Player 2: Mobile / WhatsApp <span class="opt">optional</span></label>
+        <input type="tel" id="p2_tel" name="p2_tel" inputmode="tel" placeholder="0123456789">
+        <p class="msg">That does not look like a phone number (8 to 15 digits).</p>
+      </div>
+      <div class="field" data-field="p2_email">
+        <label class="lab" for="p2_email">Player 2: Email <span class="opt">optional</span></label>
+        <input type="email" id="p2_email" name="p2_email" inputmode="email" placeholder="name@example.com">
+        <p class="msg">That does not look like a valid email address.</p>
+      </div>
+      <div class="field" data-field="p2_ec_nama">
+        <label class="lab" for="p2_ec_nama">Player 2: Emergency contact name <span class="opt">optional</span></label>
+        <input type="text" id="p2_ec_nama" name="p2_ec_nama" placeholder="Someone we can call">
+      </div>
+      <div class="field" data-field="p2_ec_tel">
+        <label class="lab" for="p2_ec_tel">Player 2: Emergency contact phone <span class="opt">optional</span></label>
+        <input type="tel" id="p2_ec_tel" name="p2_ec_tel" inputmode="tel" placeholder="0123456789">
+        <p class="msg">That does not look like a phone number (8 to 15 digits).</p>
+      </div>
+      <div class="field" data-field="p2_health">
+        <label class="lab" for="p2_health">Player 2: Relevant health condition or allergy affecting safe participation <span class="opt">optional</span></label>
+        <textarea id="p2_health" name="p2_health" placeholder="Leave blank if none"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 ============ -->
+  <section class="step" data-step="4" data-nama="Partner allocation">
+    <div class="card">
+      <h2 class="sec">4. Request for partner allocation</h2>
+      <p class="sec-help">For solo players only. Tick only if it applies to you.</p>
+
+      <div class="field" data-field="allocation">
+        <span class="lab">Partner allocation request <span class="opt">optional</span></span>
+        <div class="opts">
+          <label class="opt-row check"><input type="checkbox" name="allocation" value="I am registering without a partner and request the Organiser to try to match me with another player.">
+            <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="opt-text">I am registering without a partner and request the Organiser to try to match me with another player.</span></label>
+          <label class="opt-row check"><input type="checkbox" name="allocation" value="I acknowledge that partner allocation is subject to availability and suitability, is entirely at the Organiser's discretion, and is NOT guaranteed. If no partner is assigned by the notified cut-off, my doubles entry may not proceed. Any refund will be subject to the refund terms communicated before payment.">
+            <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="opt-text">I acknowledge that partner allocation is subject to availability and suitability, is entirely at the Organiser's discretion, and is <b>NOT guaranteed</b>. If no partner is assigned by the notified cut-off, my doubles entry may not proceed. Any refund will be subject to the refund terms communicated before payment.</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5 ============ -->
+  <section class="step" data-step="5" data-nama="Payment record">
+    <div class="card">
+      <h2 class="sec">5. Payment record</h2>
+      <p class="sec-help">Entry fee: early bird RM120 per team until 12 December 2026, 6:00 PM, then RM180 per team. A solo player pays RM100. Registration closes on 15 December 2026. A solo payment does not guarantee that a doubles partner or tournament place will be secured. The organiser will confirm payment details via WhatsApp.</p>
+
+      <div class="field" data-field="bayaran_peserta">
+        <span class="lab">Players registering<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="bayaran_peserta" value="1 player x RM100 = RM100" required>
+            <span class="mark"></span><span class="opt-text">1 player x RM100 = RM100<small>One slot for a solo player</small></span></label>
+          <label class="opt-row radio" id="optAwal"><input type="radio" name="bayaran_peserta" value="2 players x RM60 = RM120 (early bird)" data-tamat="2026-12-12T18:00:00+08:00">
+            <span class="mark"></span><span class="opt-text">2 players x RM60 = RM120<small>Early bird - both players of a complete pair, until 12 December 2026, 6:00 PM</small></span></label>
+          <label class="opt-row radio"><input type="radio" name="bayaran_peserta" value="2 players x RM90 = RM180">
+            <span class="mark"></span><span class="opt-text">2 players x RM90 = RM180<small>Both players of a complete pair - regular price after the early bird</small></span></label>
+        </div>
+        <p class="msg">Please choose one option.</p>
+        <div class="note" id="notaAwal" style="display:none">Early bird has ended - the regular pair price applies: 2 players x RM90 = RM180.</div>
+      </div>
+
+      <div class="field" data-field="bayaran_kaedah">
+        <span class="lab">Payment method<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="bayaran_kaedah" value="Online transfer" required>
+            <span class="mark"></span><span class="opt-text">Online transfer</span></label>
+          <label class="opt-row radio"><input type="radio" name="bayaran_kaedah" value="Cash">
+            <span class="mark"></span><span class="opt-text">Cash</span></label>
+          <label class="opt-row radio"><input type="radio" name="bayaran_kaedah" value="Other">
+            <span class="mark"></span><span class="opt-text">Other</span></label>
+        </div>
+        <p class="msg">Please choose one option.</p>
+      </div>
+
+      <div class="field" data-field="bayaran_rujukan">
+        <label class="lab" for="bayaran_rujukan">Payment reference (if paid) <span class="opt">optional</span></label>
+        <input type="text" id="bayaran_rujukan" name="bayaran_rujukan" placeholder="Bank reference or note">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 6 ============ -->
+  <section class="step" data-step="6" data-nama="Terms &amp; acknowledgements">
+    <div class="card">
+      <h2 class="sec">6. Participation terms and acknowledgements</h2>
+      <p class="sec-help">Please read these before you confirm. You will be asked to accept them on the next page.</p>
+      <div id="senaraiTerma"></div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 7 ============ -->
+  <section class="step" data-step="7" data-nama="Confirmations">
+    <div class="card">
+      <h2 class="sec">7. Player confirmations and signatures</h2>
+      <p class="sec-help">Type your full name to sign. This confirms you have read and accepted Sections 1 to 6.</p>
+
+      <div class="field" data-field="pengesahan">
+        <span class="lab">Confirmation<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row check"><input type="checkbox" name="pengesahan" value="Each player confirms having read and understood Sections 1-6, and accepts the event terms as legally applicable." required>
+            <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="opt-text">Each player confirms having read and understood Sections 1-6, and accepts the event terms as legally applicable.</span></label>
+        </div>
+        <p class="msg">Please tick to confirm.</p>
+      </div>
+
+      <div class="field" data-field="p1_tandatangan">
+        <label class="lab" for="p1_tandatangan">Player 1 signature (type your full name)<span class="req">*</span></label>
+        <input type="text" id="p1_tandatangan" name="p1_tandatangan" required placeholder="Your full name">
+        <p class="msg">Please type Player 1's full name.</p>
+      </div>
+
+      <div class="field" data-field="p1_promosi">
+        <span class="lab">Player 1: optional promotional photo/video use<span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="p1_promosi" value="Yes" required>
+            <span class="mark"></span><span class="opt-text">Yes<small>May use my photo/video for event promotion</small></span></label>
+          <label class="opt-row radio"><input type="radio" name="p1_promosi" value="No">
+            <span class="mark"></span><span class="opt-text">No<small>Please do not use my image</small></span></label>
+        </div>
+        <p class="msg">Please choose one option.</p>
+      </div>
+
+      <div class="field" data-field="p2_tandatangan">
+        <label class="lab" for="p2_tandatangan">Player 2 signature (type full name, if applicable) <span class="opt">optional</span></label>
+        <input type="text" id="p2_tandatangan" name="p2_tandatangan" placeholder="Player 2's full name">
+      </div>
+
+      <div class="field" data-field="p2_promosi">
+        <span class="lab">Player 2: optional promotional photo/video use <span class="opt">optional</span></span>
+        <div class="opts">
+          <label class="opt-row radio"><input type="radio" name="p2_promosi" value="Yes">
+            <span class="mark"></span><span class="opt-text">Yes</span></label>
+          <label class="opt-row radio"><input type="radio" name="p2_promosi" value="No">
+            <span class="mark"></span><span class="opt-text">No</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">If any player is under 18</h2>
+      <p class="sec-help">A parent or legal guardian must complete this part.</p>
+      <div class="field" data-field="wali_nama">
+        <label class="lab" for="wali_nama">Parent / legal guardian name <span class="opt">optional</span></label>
+        <input type="text" id="wali_nama" name="wali_nama" placeholder="Guardian full name">
+      </div>
+      <div class="field" data-field="wali_tel">
+        <label class="lab" for="wali_tel">Parent / legal guardian phone <span class="opt">optional</span></label>
+        <input type="tel" id="wali_tel" name="wali_tel" inputmode="tel" placeholder="0123456789">
+        <p class="msg">That does not look like a phone number (8 to 15 digits).</p>
+      </div>
+      <div class="field" data-field="wali_tandatangan">
+        <label class="lab" for="wali_tandatangan">Parent / legal guardian signature (type full name) <span class="opt">optional</span></label>
+        <input type="text" id="wali_tandatangan" name="wali_tandatangan" placeholder="Guardian full name">
+      </div>
+    </div>
+
+    <div class="card tight">
+      <div class="review" id="semakan"></div>
+    </div>
+
+    <div class="card tight">
+      <p class="note"><b>Personal data notice.</b> Your information is used for entry administration, player pairing, scheduling, safety, event communications and necessary disclosures to service providers or authorities, consistent with applicable Malaysian personal-data law. The responses Sheet is kept private to the event team.</p>
+    </div>
+  </section>
+
+  <!-- ============ SUCCESS ============ -->
+  <section class="step" data-step="9" data-nama="Done">
+    <div class="card done">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Registration received</h2>
+      <p>Thank you! The organiser will contact Player 1 via WhatsApp to confirm payment and your place.</p>
+      <div class="refbox"><small>Your reference number</small><strong id="refNo">WH26-0000</strong></div>
+      <div class="next-list">
+        <h4>What happens next</h4>
+        <ol>
+          <li>We check your entry and pairing details.</li>
+          <li>The organiser confirms payment details with Player 1 on WhatsApp.</li>
+          <li>You receive your slot confirmation and match-day information.</li>
+        </ol>
+      </div>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a13 13 0 0 1-5.1-3.4c-.6-.8-1-1.6-1.1-2.3 0-.7.2-1.2.6-1.6.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.1.2-.2.3-.1.5.4.7 1 1.4 1.7 1.8.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.8.9c.2.1.3.2.3.4 0 .1 0 .3-.2.6Z"/></svg>
+        Message the organiser on WhatsApp
+      </a>
+      <p class="hint" style="text-align:center;margin-top:12px">Questions: WhatsApp 011-7604 1769</p>
+    </div>
+  </section>
+
+  </form>
+</div>
+</main>
+
+<nav class="foot" id="foot">
+  <div class="inner">
+    <button type="button" class="btn-back" id="btnBack">Back</button>
+    <button type="button" class="btn-next" id="btnNext">Next</button>
+  </div>
+  <p class="foot-note" id="footNote">Step 1 of 7</p>
+</nav>
+
+<footer class="copy">
+  WHOPO Kuala Lumpur 2026 &middot; Ampang Racquet Club (ARC), Lorong Damai 5, Kampung Datuk Keramat, 55000 Kuala Lumpur<br>
+  Organised by the World Heritage Oldtown Pickleball Open (WHOPO)
+</footer>
+
+<script>
+/* ============================================================
+   WHOPO KL 2026 - registration form (front end)
+   Pure helpers live above the DOM guard so Node can unit-test them.
+   ============================================================ */
+var TETAPAN = {
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbzdCt9Ne8bny8osXjOAVKXZM-vcafkuBudZBrOZDM2cVcqnNPupdzGqhULNQUVEGzT1WA/exec',   // hosted copy: posts to the Apps Script backend
+  WA_ORGANISER: '601176041769',
+  TOTAL_LANGKAH: 7
+};
+
+/* ---- Sheet columns: must match TAJUK in the backend, in the same order ---- */
+var KOLUM = [
+  'Timestamp','No. Rujukan','Registration status','Competition category / division',
+  'P1 Full name','P1 NRIC / Passport','P1 Country / Nationality','P1 Date of birth',
+  'P1 Mobile / WhatsApp','P1 Email','P1 Emergency contact name','P1 Emergency contact phone',
+  'P1 Health condition',
+  'P2 Full name','P2 NRIC / Passport','P2 Country / Nationality','P2 Date of birth',
+  'P2 Mobile / WhatsApp','P2 Email','P2 Emergency contact name','P2 Emergency contact phone',
+  'P2 Health condition',
+  'Partner allocation request','Players registering','Payment method','Payment reference',
+  'Confirmation','P1 signature','P1 promo consent','P2 signature','P2 promo consent',
+  'Guardian name','Guardian phone','Guardian signature',
+  'P1 Employment info','P1 Employer (company / ministry)'
+];
+
+var TERMA = [
+  ['Accuracy and eligibility','Each player confirms that their registration information is accurate, agrees to comply with event eligibility rules, and will provide reasonable proof of identity or age if requested.'],
+  ['Fitness and assumption of risk','Pickleball involves rapid movements, physical exertion, slips, falls, collisions, and possible injury. Each player confirms that they will assess their fitness to participate, obtain medical advice if appropriate, stop playing if unwell or injured, and voluntarily accept the ordinary inherent risks of participation.'],
+  ['No guarantee of safety','The Organiser cannot guarantee an injury-free event, a particular outcome, uninterrupted play, or the security of personal belongings. Players should use appropriate equipment, footwear, hydration, and reasonable care at the venue.'],
+  ['Liability limitation','To the fullest extent permitted by applicable Malaysian law, the Organiser, its officers, volunteers, sponsors, venue personnel and event partners will not be responsible for loss, injury or damage arising from the ordinary inherent risks of participation, except to the extent liability cannot lawfully be excluded or limited. Nothing here excludes liability that cannot legally be excluded, including liability arising from actionable negligence where the law prohibits such exclusion.'],
+  ['Emergencies','In an emergency, event personnel may contact the emergency contact provided and seek suitable medical assistance. The player remains responsible for medical and related expenses, except where lawfully recoverable from another party.'],
+  ['Conduct and officiating','Players must follow published match formats, safety instructions, referee / Game Marshal directions, sportsmanship rules, and venue policies. The Organiser may disqualify players for dangerous, abusive, fraudulent or seriously disruptive conduct, subject to fair event procedures.'],
+  ['Match changes and cancellations','The Organiser may reasonably adjust schedules, draws, match formats, courts or venue arrangements for weather, safety, operational necessity or circumstances beyond its control, and will communicate material changes where practicable. Any cancellation, withdrawal or refund is governed by the clearly communicated refund policy; no non-refundable rule is created by this form alone.'],
+  ['Personal data','Personal information will be used for entry administration, player pairing, scheduling, safety, event communications, and necessary disclosures to service providers or authorities, consistent with applicable Malaysian personal-data law.'],
+  ['Photography and publicity','Event photography or video may be taken. Promotional use of an identifiable participant\u2019s image beyond what is otherwise lawful is subject to applicable law and to the promotional-consent choice each player makes in the confirmation section; declining optional promotional consent does not affect eligibility.'],
+  ['Minors','A player below 18 must have a parent or legal guardian complete the additional consent section; the Organiser may impose further age and safeguarding requirements.']
+];
+
+function bersih(s){ return String(s == null ? '' : s).trim(); }
+
+function sahEmail(v){
+  v = bersih(v);
+  if (!v) return false;
+  if (v.indexOf(' ') !== -1) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+/* 8-15 digits, optional leading + (the help text allows a country code) */
+function sahTelefon(v){
+  var s = bersih(v).replace(/[\s\-().]/g, '');
+  if (s.charAt(0) === '+') s = s.slice(1);
+  if (!/^[0-9]+$/.test(s)) return false;
+  return s.length >= 8 && s.length <= 15;
+}
+
+function sahTarikh(v){
+  var s = bersih(v);
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)) return false;
+  var d = new Date(s + 'T00:00:00');
+  if (isNaN(d.getTime())) return false;
+  if (d.getFullYear() < 1930) return false;
+  var t = new Date(); t.setHours(0,0,0,0);
+  return d.getTime() < t.getTime();
+}
+
+/* Which fields are required on each step (id -> rule). Optional-but-format-checked
+   fields are listed in FORMAT with required=false semantics. */
+var PERLU = {
+  1: { status: 'pilih', kategori: 'pilih' },
+  2: { p1_nama:'teks', p1_ic:'teks', p1_negara:'teks', p1_dob:'tarikh',
+       p1_tel:'telefon', p1_email:'email', p1_ec_nama:'teks', p1_ec_tel:'telefon' },
+  3: { p2_tel:'telefon?', p2_email:'email?' },
+  4: {},
+  5: { bayaran_peserta:'pilih', bayaran_kaedah:'pilih' },
+  6: {},
+  7: { pengesahan:'pilih', p1_tandatangan:'teks', p1_promosi:'pilih',
+       wali_tel:'telefon?' }
+};
+
+function nilaiSah(id, val, peraturan){
+  var opsional = peraturan.indexOf('?') !== -1;
+  var asas = peraturan.replace('?','');
+  if (asas === 'pilih') return !!val;
+  if (asas === 'teks') return opsional ? true : bersih(val) !== '';
+  if (asas === 'email') return opsional ? (bersih(val) === '' || sahEmail(val)) : sahEmail(val);
+  if (asas === 'telefon') return opsional ? (bersih(val) === '' || sahTelefon(val)) : sahTelefon(val);
+  if (asas === 'tarikh') return opsional ? true : sahTarikh(val);
+  return true;
+}
+
+/* Flatten the raw field values into the Sheet column order. */
+function binaRekod(a){
+  return {
+    'Registration status': a.status || '',
+    'Competition category / division': a.kategori || '',
+    'P1 Full name': a.p1_nama || '', 'P1 NRIC / Passport': a.p1_ic || '',
+    'P1 Country / Nationality': a.p1_negara || '', 'P1 Date of birth': a.p1_dob || '',
+    'P1 Mobile / WhatsApp': a.p1_tel || '', 'P1 Email': a.p1_email || '',
+    'P1 Emergency contact name': a.p1_ec_nama || '', 'P1 Emergency contact phone': a.p1_ec_tel || '',
+    'P1 Health condition': a.p1_health || '',
+    'P2 Full name': a.p2_nama || '', 'P2 NRIC / Passport': a.p2_ic || '',
+    'P2 Country / Nationality': a.p2_negara || '', 'P2 Date of birth': a.p2_dob || '',
+    'P2 Mobile / WhatsApp': a.p2_tel || '', 'P2 Email': a.p2_email || '',
+    'P2 Emergency contact name': a.p2_ec_nama || '', 'P2 Emergency contact phone': a.p2_ec_tel || '',
+    'P2 Health condition': a.p2_health || '',
+    'Partner allocation request': (a.allocation || []).join(' | '),
+    'Players registering': a.bayaran_peserta || '', 'Payment method': a.bayaran_kaedah || '',
+    'Payment reference': a.bayaran_rujukan || '',
+    'Confirmation': a.pengesahan || '', 'P1 signature': a.p1_tandatangan || '',
+    'P1 promo consent': a.p1_promosi || '', 'P2 signature': a.p2_tandatangan || '',
+    'P2 promo consent': a.p2_promosi || '',
+    'Guardian name': a.wali_nama || '', 'Guardian phone': a.wali_tel || '',
+    'Guardian signature': a.wali_tandatangan || '',
+    'P1 Employment info': a.pekerjaan || '', 'P1 Employer (company / ministry)': a.pekerjaan_nama || '',
+    _hp: a.website || ''
+  };
+}
+
+function binaMesej(ref, a){
+  var L = [];
+  L.push('WHOPO KL 2026 registration ' + ref);
+  L.push('Status: ' + (a.status || ''));
+  L.push('Player 1: ' + (a.p1_nama || '') + ' (' + (a.p1_tel || '') + ') ' + (a.p1_negara || ''));
+  if (a.p2_nama) L.push('Player 2: ' + a.p2_nama);
+  L.push('Players: ' + (a.bayaran_peserta || '') + ' / ' + (a.bayaran_kaedah || ''));
+  return L.join('\n');
+}
+
+/* ---------------- DOM wiring (browser only) ---------------- */
+if (typeof document !== 'undefined') {
+(function(){
+  var $  = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var langkah = 1, MAX = TETAPAN.TOTAL_LANGKAH;
+  var steps  = $$('.step');
+  var btnNext = $('#btnNext'), btnBack = $('#btnBack'), foot = $('#foot'), footNote = $('#footNote');
+
+  function stepEl(n){ return $('.step[data-step="' + n + '"]'); }
+
+  function paparLangkah(n){
+    langkah = n;
+    steps.forEach(function(s){ s.classList.remove('active'); });
+    var el = stepEl(n);
+    if (el) el.classList.add('active');
+    var done = (n === 9);
+    foot.style.display = done ? 'none' : '';
+    if (done) { window.scrollTo(0, 0); return; }
+
+    var nama = el ? (el.getAttribute('data-nama') || '') : '';
+    $('#langkah').textContent = 'Step ' + n + ' of ' + MAX;
+    $('#namaLangkah').innerHTML = nama;
+    $('#barFill').style.width = Math.round((n / MAX) * 100) + '%';
+    footNote.textContent = 'Step ' + n + ' of ' + MAX + (n === MAX ? ' - check your answers, then submit' : '');
+    btnBack.style.display = (n > 1) ? 'block' : 'none';
+    btnNext.textContent = (n === MAX) ? 'Submit registration' : 'Next';
+    if (n === MAX) binaSemakan();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- read / write values ---------- */
+  function nilaiSemua(){
+    var a = { allocation: [] };
+    $$('input[type=radio]:checked', $('#borang')).forEach(function(i){ a[i.name] = i.value; });
+    $$('input[type=checkbox]:checked', $('#borang')).forEach(function(i){
+      if (i.name === 'allocation') a.allocation.push(i.value); else a[i.name] = i.value;
+    });
+    $$('input[type=text], input[type=email], input[type=tel], input[type=date], textarea', $('#borang'))
+      .forEach(function(i){ a[i.name] = i.value; });
+    return a;
+  }
+
+  function tandaRalat(namaField, ada){
+    var f = $('.field[data-field="' + namaField + '"]');
+    if (f) f.classList.toggle('err', !!ada);
+  }
+
+  function sahkanLangkah(n){
+    var peraturan = PERLU[n] || {}, a = nilaiSemua(), ok = true, mula = null;
+    Object.keys(peraturan).forEach(function(k){
+      var el = $('.field[data-field="' + k + '"]');
+      var v = a[k];
+      if (k === 'pengesahan') v = a.pengesahan;
+      var sah = nilaiSah(k, v, peraturan[k]);
+      if (el) el.classList.toggle('err', !sah);
+      if (!sah && ok) { ok = false; mula = el; }
+    });
+    if (mula) {
+      mula.scrollIntoView({ behavior:'smooth', block:'center' });
+      var bad = mula.querySelector('input,textarea');
+      if (bad) setTimeout(function(){ bad.focus({ preventScroll:true }); }, 260);
+    }
+    return ok;
+  }
+
+  /* ---------- review panel ---------- */
+  function binaSemakan(){
+    var a = nilaiSemua(), r = binaRekod(a);
+    var kumpulan = [
+      ['Registration', ['Registration status','Competition category / division']],
+      ['Player 1', ['P1 Full name','P1 NRIC / Passport','P1 Country / Nationality','P1 Date of birth','P1 Mobile / WhatsApp','P1 Email','P1 Emergency contact name','P1 Emergency contact phone','P1 Employment info','P1 Employer (company / ministry)']],
+      ['Player 2', ['P2 Full name','P2 NRIC / Passport','P2 Country / Nationality','P2 Mobile / WhatsApp','P2 Email','P2 Emergency contact name','P2 Emergency contact phone']],
+      ['Entry & payment', ['Players registering','Payment method','Payment reference']],
+      ['Confirmations', ['P1 signature','P1 promo consent','P2 signature','P2 promo consent']],
+      ['Guardian (if a player is under 18)', ['Guardian name','Guardian phone','Guardian signature']]
+    ];
+    var html = '';
+    kumpulan.forEach(function(g){
+      var baris = g[1].map(function(k){
+        var v = bersih(r[k]) || '<span style="color:#A9B2AF">not provided</span>';
+        return '<div><b>' + k + '</b><span>' + v + '</span></div>';
+      }).join('');
+      html += '<details open><summary>' + g[0] + '</summary><div class="rv">' + baris + '</div></details>';
+    });
+    $('#semakan').innerHTML = html;
+  }
+
+  /* ---------- terms ---------- */
+  (function(){
+    var box = $('#senaraiTerma');
+    if (!box) return;
+    box.innerHTML = TERMA.map(function(t){
+      return '<div class="term"><h3>' + t[0] + '</h3><p>' + t[1] + '</p></div>';
+    }).join('');
+  })();
+
+  /* ---------- soft hint: complete pair should fill Player 2 ---------- */
+  function kemasNotaP2(){
+    var a = nilaiSemua();
+    var n = $('#notaP2');
+    if (n) n.style.display = (a.status === 'Complete pair (2 players)') ? 'block' : 'none';
+  }
+
+  /* ---------- employment info: reveal the employer box for the chosen sector ---------- */
+  function kemasPekerjaan(){
+    var a = nilaiSemua();
+    var medan = $('#medanPekerjaan');
+    if (!medan) return;
+    if (a.pekerjaan === 'Private') {
+      medan.style.display = '';
+      $('#labPekerjaan').textContent = 'Name of company';
+      $('#pekerjaan_nama').placeholder = 'Example: Qoratech Studio Sdn Bhd';
+    } else if (a.pekerjaan === 'Government') {
+      medan.style.display = '';
+      $('#labPekerjaan').textContent = 'Ministry / Department';
+      $('#pekerjaan_nama').placeholder = 'Example: Ministry of Youth and Sports';
+    } else {
+      medan.style.display = 'none';
+    }
+  }
+
+  /* ---------- clear errors as the user fixes them ---------- */
+  document.addEventListener('input', function(ev){
+    var f = ev.target.closest ? ev.target.closest('.field') : null;
+    if (f && f.classList.contains('err')) f.classList.remove('err');
+    kemasNotaP2(); kemasPekerjaan();
+  }, true);
+  document.addEventListener('change', function(ev){
+    var f = ev.target.closest ? ev.target.closest('.field') : null;
+    if (f && f.classList.contains('err')) f.classList.remove('err');
+    kemasNotaP2(); kemasPekerjaan();
+  }, true);
+
+  /* ---------- submit ---------- */
+  var dihantar = false;
+  function hantar(){
+    if (dihantar) return;
+    var a = nilaiSemua();
+    if (a.website) { berjaya(''); return; }                 // honeypot: fake a success, save nothing
+    var rekod = binaRekod(a);   // carries _hp so the backend can also reject
+    dihantar = true;
+    btnNext.disabled = true; btnNext.textContent = 'Submitting...';
+
+    function gagal(){
+      dihantar = false; btnNext.disabled = false; btnNext.textContent = 'Submit registration';
+      alert('Sorry, we could not submit just now. Please check your connection and try again, or send your details to the organiser on WhatsApp 011-7604 1769.');
+    }
+
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(res){
+          if (res && res.ok) { berjaya(res.ref); }
+          else if (res && res.duplicate) { alert('You already registered with this NRIC or phone number. Your earlier reference is ' + res.ref + '.'); gagal(); }
+          else { gagal(); }
+        })
+        .withFailureHandler(gagal)
+        .simpanPendaftaran(rekod);
+      return;
+    }
+    if (TETAPAN.ENDPOINT) {
+      /* Hosted outside Apps Script: POST to the backend and READ the reply (its response carries
+         Access-Control-Allow-Origin: *). text/plain keeps this a simple request - no preflight. */
+      fetch(TETAPAN.ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(rekod)
+      })
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if (res && res.ok) { berjaya(res.ref); }
+          else if (res && res.duplicate) { alert('You already registered with this NRIC or phone number. Your earlier reference is ' + res.ref + '.'); gagal(); }
+          else { gagal(); }
+        })
+        .catch(gagal);
+      return;
+    }
+    // Route C fallback: no backend at all - hand the details to WhatsApp
+    var msg = binaMesej('(pending)', a);
+    window.location.href = 'https://wa.me/' + TETAPAN.WA_ORGANISER + '?text=' + encodeURIComponent(msg);
+  }
+
+  function berjaya(ref){
+    $('#refNo').textContent = ref || '(pending)';
+    var msg = binaMesej(ref || '(pending)', nilaiSemua());
+    $('#waLink').href = 'https://wa.me/' + TETAPAN.WA_ORGANISER + '?text=' + encodeURIComponent(msg);
+    paparLangkah(9);
+  }
+
+  btnNext.addEventListener('click', function(){
+    if (langkah === MAX) { if (sahkanLangkah(MAX)) hantar(); return; }
+    if (sahkanLangkah(langkah)) paparLangkah(langkah + 1);
+  });
+  btnBack.addEventListener('click', function(){ if (langkah > 1) paparLangkah(langkah - 1); });
+
+  $('#borang').addEventListener('submit', function(e){ e.preventDefault(); });
+
+  /* optional live capacity from the backend (?format=json).
+     The public endpoint returns ONLY the waiting-list state - never the counts. */
+  if (TETAPAN.ENDPOINT) {
+    fetch(TETAPAN.ENDPOINT + '?format=json').then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.penuh === true) {
+          $('#kapasiti').textContent = 'Event full - waiting list applies';
+        }
+      }).catch(function(){});
+  }
+
+  /* Early bird (RM120 per team) is only valid until 12 Dec 2026, 6:00 PM Malaysia time.
+     After that the option hides itself and the regular pair price applies. Absolute
+     comparison (Date.parse on an offset-bearing stamp), so the visitor's timezone is
+     irrelevant. */
+  (function(){
+    var opt = $('#optAwal');
+    if (!opt) return;
+    var inp = opt.querySelector('input[data-tamat]');
+    var tamat = inp ? Date.parse(inp.getAttribute('data-tamat')) : NaN;
+    if (tamat && Date.now() >= tamat) {
+      opt.style.display = 'none';
+      inp.checked = false;
+      inp.required = false;
+      var nota = $('#notaAwal');
+      if (nota) nota.style.display = '';
+    }
+  })();
+
+  paparLangkah(1);
+})();
+}
+</script>
+</body>
+</html>
