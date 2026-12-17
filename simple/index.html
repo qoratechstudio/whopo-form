@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOPO Kuala Lumpur 2026 - Simple Registration</title>
+<style>
+  :root{ --ink:#101418; --mut:#5b6673; --line:#dfe4ea; --bg:#f4f6f8; --acc:#0b5cff; --ok:#0a7d3c; --bad:#b42318; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap{ max-width:640px; margin:0 auto; padding:18px 14px 60px; }
+  header{ text-align:center; padding:14px 0 6px; }
+  header h1{ font-size:22px; margin:0 0 4px; letter-spacing:.2px; }
+  header p{ margin:0; color:var(--mut); font-size:14px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:14px; }
+  .card h2{ font-size:15px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
+  .ev{ background:#eef3ff; border-color:#c9d8ff; }
+  .ev ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .ev li{ margin:3px 0; }
+  .f{ margin:0 0 14px; }
+  .f:last-child{ margin-bottom:0; }
+  label.lb{ display:block; font-size:14px; font-weight:600; margin:0 0 6px; }
+  .help{ display:block; font-weight:400; color:var(--mut); font-size:12.5px; margin-top:2px; }
+  input[type=text],input[type=tel],input[type=email],input[type=date],textarea{
+      width:100%; padding:12px 13px; border:1px solid var(--line); border-radius:10px;
+      font-size:16px; background:#fff; color:var(--ink); }
+  input:focus,textarea:focus{ outline:2px solid var(--acc); outline-offset:1px; border-color:var(--acc); }
+  textarea{ min-height:70px; resize:vertical; }
+  .opt{ display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--line);
+        border-radius:10px; margin:0 0 8px; font-size:15px; cursor:pointer; }
+  .opt:last-child{ margin-bottom:0; }
+  .opt input{ margin:3px 0 0; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:520px){ .grid2{ grid-template-columns:1fr; } }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  details{ border:1px dashed var(--line); border-radius:10px; padding:10px 12px; }
+  details summary{ cursor:pointer; font-weight:600; font-size:14px; }
+  details ol{ font-size:13.5px; color:#374151; padding-left:18px; }
+  details li{ margin:6px 0; }
+  button{ width:100%; padding:15px; border:0; border-radius:12px; background:var(--acc); color:#fff;
+          font-size:16.5px; font-weight:700; cursor:pointer; }
+  button:disabled{ opacity:.6; cursor:progress; }
+  .err{ color:var(--bad); font-size:14px; margin:10px 0 0; display:none; }
+  .err.show{ display:block; }
+  .done{ display:none; text-align:center; }
+  .done.show{ display:block; }
+  .ref{ font-size:26px; font-weight:800; letter-spacing:1px; margin:10px 0; color:var(--ok); }
+  .foot{ margin-top:18px; text-align:center; color:var(--mut); font-size:13px; }
+  .foot a{ color:var(--acc); text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>WHOPO Kuala Lumpur 2026</h1>
+    <p>Doubles Player Registration &amp; Consent Form</p>
+  </header>
+
+  <form id="borang" novalidate autocomplete="on">
+
+    <div class="card ev">
+      <h2>Event details</h2>
+      <ul>
+        <li><b>Date:</b> 20 December 2026</li>
+        <li><b>Venue:</b> Ampang Racquet Club (ARC), Lorong Damai 5, Kampung Datuk Keramat, 55000 Kuala Lumpur</li>
+        <li><b>Entry fee:</b> RM45 per person. Solo RM45, doubles RM90.</li>
+        <li><b>Questions / payment:</b> WhatsApp 011-7604 1769</li>
+      </ul>
+    </div>
+
+    <!-- honeypot: real people leave this empty -->
+    <input class="hp" type="text" name="website" id="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+
+    <div class="card">
+      <h2>1. How you are entering</h2>
+
+      <div class="f">
+        <label class="lb">Registration status</label>
+        <label class="opt"><input type="radio" name="status" value="Complete pair (2 players)" required>
+          <span>Complete pair (2 players)</span></label>
+        <label class="opt"><input type="radio" name="status" value="Solo player requesting partner allocation">
+          <span>Solo player, please try to match me with a partner</span></label>
+      </div>
+
+      <div class="f">
+        <label class="lb">Competition category / division</label>
+        <label class="opt"><input type="radio" name="kategori" value="Novice/Beginner" required>
+          <span>Novice / Beginner</span></label>
+        <label class="opt"><input type="radio" name="kategori" value="Lower Intermediate">
+          <span>Lower Intermediate</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Player 1 (primary contact)</h2>
+      <div class="f">
+        <label class="lb" for="p1_nama">Full name</label>
+        <input type="text" id="p1_nama" name="p1_nama" required placeholder="As per your identity document">
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label class="lb" for="p1_ic">NRIC / Passport no.</label>
+          <input type="text" id="p1_ic" name="p1_ic" required placeholder="900101-14-5555">
+        </div>
+        <div class="f">
+          <label class="lb" for="p1_negara">Country / Nationality</label>
+          <input type="text" id="p1_negara" name="p1_negara" required value="Malaysia">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label class="lb" for="p1_dob">Date of birth</label>
+          <input type="date" id="p1_dob" name="p1_dob" required>
+        </div>
+        <div class="f">
+          <label class="lb" for="p1_tel">Mobile / WhatsApp</label>
+          <input type="tel" id="p1_tel" name="p1_tel" required inputmode="tel" placeholder="0123456789">
+        </div>
+      </div>
+      <div class="f">
+        <label class="lb" for="p1_email">Email</label>
+        <input type="email" id="p1_email" name="p1_email" required inputmode="email" placeholder="name@example.com">
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label class="lb" for="p1_ec_nama">Emergency contact name</label>
+          <input type="text" id="p1_ec_nama" name="p1_ec_nama" required placeholder="Someone we can call">
+        </div>
+        <div class="f">
+          <label class="lb" for="p1_ec_tel">Emergency contact phone</label>
+          <input type="tel" id="p1_ec_tel" name="p1_ec_tel" required inputmode="tel" placeholder="0123456789">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Player 2 (doubles partner)</h2>
+      <p class="help" style="margin:0 0 12px">Leave blank if you are entering solo.</p>
+      <div class="f">
+        <label class="lb" for="p2_nama">Full name</label>
+        <input type="text" id="p2_nama" name="p2_nama" placeholder="As per their identity document">
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label class="lb" for="p2_ic">NRIC / Passport no.</label>
+          <input type="text" id="p2_ic" name="p2_ic" placeholder="900101-14-5555">
+        </div>
+        <div class="f">
+          <label class="lb" for="p2_tel">Mobile / WhatsApp</label>
+          <input type="tel" id="p2_tel" name="p2_tel" inputmode="tel" placeholder="0123456789">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Payment record</h2>
+      <div class="f">
+        <label class="lb">Players registering</label>
+        <label class="opt"><input type="radio" name="bayaran_peserta" value="2 players x RM45 = RM90" required>
+          <span>2 players x RM45 = RM90</span></label>
+        <label class="opt"><input type="radio" name="bayaran_peserta" value="1 player x RM45 = RM45">
+          <span>1 player x RM45 = RM45</span></label>
+      </div>
+      <div class="f">
+        <label class="lb">Payment method</label>
+        <label class="opt"><input type="radio" name="bayaran_kaedah" value="Online transfer" required>
+          <span>Online transfer</span></label>
+        <label class="opt"><input type="radio" name="bayaran_kaedah" value="Cash">
+          <span>Cash</span></label>
+        <label class="opt"><input type="radio" name="bayaran_kaedah" value="Other">
+          <span>Other</span></label>
+      </div>
+      <div class="f">
+        <label class="lb" for="bayaran_rujukan">Payment reference
+          <span class="help">Bank reference or note. You can leave this blank and send it later, but it helps us match your payment.</span></label>
+        <input type="text" id="bayaran_rujukan" name="bayaran_rujukan" placeholder="Bank reference or note">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Confirmations</h2>
+
+      <details>
+        <summary>Event terms (Sections 1 to 6). Tap to read.</summary>
+        <ol id="terma"></ol>
+      </details>
+
+      <label class="opt" style="margin-top:12px">
+        <input type="checkbox" id="pengesahan" name="pengesahan"
+               value="Each player confirms having read and understood Sections 1-6, and accepts the event terms as legally applicable." required>
+        <span>Each player confirms having read and understood Sections 1 to 6, and accepts the event terms as legally applicable.</span>
+      </label>
+
+      <div class="f" style="margin-top:12px">
+        <label class="lb" for="p1_tandatangan">Player 1 signature (type your full name)</label>
+        <input type="text" id="p1_tandatangan" name="p1_tandatangan" required placeholder="Your full name">
+      </div>
+
+      <div class="f">
+        <label class="lb">Promotional photos and video</label>
+        <label class="opt"><input type="radio" name="p1_promosi" value="Yes" required>
+          <span>Yes, you may use my event photos or video for promotion</span></label>
+        <label class="opt"><input type="radio" name="p1_promosi" value="No">
+          <span>No, do not use my image for promotion</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <button type="submit" id="btnHantar">Submit registration</button>
+      <p class="err" id="ralat"></p>
+    </div>
+
+  </form>
+
+  <div class="card done" id="selesai">
+    <h2>Registration received</h2>
+    <div class="ref" id="refNo"></div>
+    <p>Keep this reference. The organiser will contact Player 1 on WhatsApp to confirm payment and your place.</p>
+    <p style="margin-top:14px"><a href="https://wa.me/601176041769">Message the organiser on WhatsApp</a></p>
+  </div>
+
+  <p class="foot">WHOPO Kuala Lumpur 2026 &middot; Organiser WhatsApp <a href="https://wa.me/601176041769">011-7604 1769</a></p>
+
+  <!-- =========================================================================
+       Hidden fields kept for payload compatibility with the existing Apps Script
+       backend (WHOPO-Webapp-Code.gs). The Sheet column order depends on these
+       keys existing. They are intentionally not shown in this simple form.
+       ========================================================================= -->
+  <div style="display:none" aria-hidden="true">
+    <input type="hidden" name="p1_health" id="p1_health" value="">
+    <input type="hidden" name="p2_negara" id="p2_negara" value="">
+    <input type="hidden" name="p2_dob" id="p2_dob" value="">
+    <input type="hidden" name="p2_email" id="p2_email" value="">
+    <input type="hidden" name="p2_ec_nama" id="p2_ec_nama" value="">
+    <input type="hidden" name="p2_ec_tel" id="p2_ec_tel" value="">
+    <input type="hidden" name="p2_health" id="p2_health" value="">
+    <input type="hidden" name="p2_tandatangan" id="p2_tandatangan" value="">
+    <input type="hidden" name="p2_promosi" id="p2_promosi" value="">
+    <input type="hidden" name="wali_nama" id="wali_nama" value="">
+    <input type="hidden" name="wali_tel" id="wali_tel" value="">
+    <input type="hidden" name="wali_tandatangan" id="wali_tandatangan" value="">
+    <input type="hidden" name="pekerjaan" id="pekerjaan" value="">
+    <input type="hidden" name="pekerjaan_nama" id="pekerjaan_nama" value="">
+  </div>
+
+</div>
+
+<script>
+/* ============================================================================
+   WHOPO Kuala Lumpur 2026 - SIMPLE single-page registration form.
+
+   Posts the SAME payload shape as the full form to the SAME Apps Script
+   backend, so the reference numbers, the duplicate check (NRIC or phone) and
+   the Sheet columns all keep working. Nothing about the backend changes.
+   ============================================================================ */
+
+var TETAPAN = {
+  /* The live Apps Script web app. Required for this page to submit when it is
+     hosted outside Apps Script (GitHub Pages, our own domain, a local file). */
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbzdCt9Ne8bny8osXjOAVKXZM-vcafkuBudZBrOZDM2cVcqnNPupdzGqhULNQUVEGzT1WA/exec',
+  WA_ORGANISER: '601176041769'
+};
+
+var TERMA = [
+  ['Accuracy and eligibility','Each player confirms that their registration information is accurate, agrees to comply with event eligibility rules, and will provide reasonable proof of identity or age if requested.'],
+  ['Fitness and assumption of risk','Pickleball involves rapid movements, physical exertion, slips, falls, collisions, and possible injury. Each player confirms that they will assess their fitness to participate, obtain medical advice if appropriate, stop playing if unwell or injured, and voluntarily accept the ordinary inherent risks of participation.'],
+  ['No guarantee of safety','The Organiser cannot guarantee an injury-free event, a particular outcome, uninterrupted play, or the security of personal belongings. Players should use appropriate equipment, footwear, hydration, and reasonable care at the venue.'],
+  ['Liability limitation','To the fullest extent permitted by applicable Malaysian law, the Organiser, its officers, volunteers, sponsors, venue personnel and event partners will not be responsible for loss, injury or damage arising from the ordinary inherent risks of participation, except to the extent liability cannot lawfully be excluded or limited.'],
+  ['Emergencies','In an emergency, event personnel may contact the emergency contact provided and seek suitable medical assistance. The player remains responsible for medical and related expenses, except where lawfully recoverable from another party.'],
+  ['Conduct and officiating','Players must follow published match formats, safety instructions, referee or Game Marshal directions, sportsmanship rules, and venue policies. The Organiser may disqualify players for dangerous, abusive, fraudulent or seriously disruptive conduct, subject to fair event procedures.'],
+  ['Match changes and cancellations','The Organiser may reasonably adjust schedules, draws, match formats, courts or venue arrangements for weather, safety, operational necessity or circumstances beyond its control, and will communicate material changes where practicable.'],
+  ['Personal data','Personal information will be used for entry administration, player pairing, scheduling, safety, event communications, and necessary disclosures to service providers or authorities, consistent with applicable Malaysian personal-data law.'],
+  ['Photography and publicity','Event photography or video may be taken. Promotional use of an identifiable participant image beyond what is otherwise lawful is subject to applicable law and to the promotional-consent choice each player makes in the confirmation section; declining optional promotional consent does not affect eligibility.'],
+  ['Minors','A player below 18 must have a parent or legal guardian complete the additional consent section; the Organiser may impose further age and safeguarding requirements.']
+];
+
+function bersih(s){ return String(s == null ? '' : s).trim(); }
+
+function sahTelefon(v){
+  var s = bersih(v).replace(/[\s\-().]/g,'');
+  if (s.charAt(0) === '+') s = s.slice(1);
+  if (!/^[0-9]+$/.test(s)) return false;
+  return s.length >= 8 && s.length <= 15;
+}
+
+function sahEmail(v){
+  v = bersih(v);
+  if (!v || v.indexOf(' ') !== -1) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function sahTarikh(v){
+  var s = bersih(v);
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)) return false;
+  var d = new Date(s + 'T00:00:00');
+  if (isNaN(d.getTime()) || d.getFullYear() < 1930) return false;
+  var t = new Date(); t.setHours(0,0,0,0);
+  return d.getTime() < t.getTime();
+}
+
+/* Same payload shape as the full form (binaRekod in borang.html). */
+function binaRekod(a){
+  return {
+    'Registration status': a.status || '',
+    'Competition category / division': a.kategori || '',
+    'P1 Full name': a.p1_nama || '', 'P1 NRIC / Passport': a.p1_ic || '',
+    'P1 Country / Nationality': a.p1_negara || '', 'P1 Date of birth': a.p1_dob || '',
+    'P1 Mobile / WhatsApp': a.p1_tel || '', 'P1 Email': a.p1_email || '',
+    'P1 Emergency contact name': a.p1_ec_nama || '', 'P1 Emergency contact phone': a.p1_ec_tel || '',
+    'P1 Health condition': a.p1_health || '',
+    'P2 Full name': a.p2_nama || '', 'P2 NRIC / Passport': a.p2_ic || '',
+    'P2 Country / Nationality': a.p2_negara || '', 'P2 Date of birth': a.p2_dob || '',
+    'P2 Mobile / WhatsApp': a.p2_tel || '', 'P2 Email': a.p2_email || '',
+    'P2 Emergency contact name': a.p2_ec_nama || '', 'P2 Emergency contact phone': a.p2_ec_tel || '',
+    'P2 Health condition': a.p2_health || '',
+    'Partner allocation request': (a.allocation || []).join(' | '),
+    'Players registering': a.bayaran_peserta || '', 'Payment method': a.bayaran_kaedah || '',
+    'Payment reference': a.bayaran_rujukan || '',
+    'Confirmation': a.pengesahan || '', 'P1 signature': a.p1_tandatangan || '',
+    'P1 promo consent': a.p1_promosi || '', 'P2 signature': a.p2_tandatangan || '',
+    'P2 promo consent': a.p2_promosi || '',
+    'Guardian name': a.wali_nama || '', 'Guardian phone': a.wali_tel || '',
+    'Guardian signature': a.wali_tandatangan || '',
+    'P1 Employment info': a.pekerjaan || '', 'P1 Employer (company / ministry)': a.pekerjaan_nama || '',
+    _hp: a.website || ''
+  };
+}
+
+if (typeof document !== 'undefined') {
+(function(){
+
+  var f = document.getElementById('borang');
+  var elRalat = document.getElementById('ralat');
+  var btn = document.getElementById('btnHantar');
+
+  /* render the terms list */
+  var ol = document.getElementById('terma');
+  TERMA.forEach(function(t){
+    var li = document.createElement('li');
+    var strong = document.createElement('b');
+    strong.textContent = t[0] + ': ';
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(t[1]));
+    ol.appendChild(li);
+  });
+
+  function nilai(id){ var e = document.getElementById(id); return e ? bersih(e.value) : ''; }
+  function pilih(nama){
+    var x = f.querySelector('input[name="' + nama + '"]:checked');
+    return x ? x.value : '';
+  }
+  function kotak(nama){
+    return Array.prototype.slice.call(f.querySelectorAll('input[name="' + nama + '"]:checked')).map(function(x){ return x.value; });
+  }
+  function tunjuk(m){ elRalat.textContent = m; elRalat.className = 'err show'; }
+  function sorok(){ elRalat.className = 'err'; }
+
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    sorok();
+
+    var d = {
+      status: pilih('status'),
+      kategori: pilih('kategori'),
+      p1_nama: nilai('p1_nama'), p1_ic: nilai('p1_ic'), p1_negara: nilai('p1_negara'),
+      p1_dob: nilai('p1_dob'), p1_tel: nilai('p1_tel'), p1_email: nilai('p1_email'),
+      p1_ec_nama: nilai('p1_ec_nama'), p1_ec_tel: nilai('p1_ec_tel'),
+      p1_health: nilai('p1_health'),
+      p2_nama: nilai('p2_nama'), p2_ic: nilai('p2_ic'),
+      p2_negara: nilai('p2_negara'), p2_dob: nilai('p2_dob'),
+      p2_tel: nilai('p2_tel'), p2_email: nilai('p2_email'),
+      p2_ec_nama: nilai('p2_ec_nama'), p2_ec_tel: nilai('p2_ec_tel'),
+      p2_health: nilai('p2_health'),
+      allocation: kotak('allocation'),
+      bayaran_peserta: pilih('bayaran_peserta'),
+      bayaran_kaedah: pilih('bayaran_kaedah'),
+      bayaran_rujukan: nilai('bayaran_rujukan'),
+      pengesahan: (document.getElementById('pengesahan').checked ? document.getElementById('pengesahan').value : ''),
+      p1_tandatangan: nilai('p1_tandatangan'),
+      p1_promosi: pilih('p1_promosi'),
+      p2_tandatangan: nilai('p2_tandatangan'), p2_promosi: nilai('p2_promosi'),
+      wali_nama: nilai('wali_nama'), wali_tel: nilai('wali_tel'), wali_tandatangan: nilai('wali_tandatangan'),
+      pekerjaan: nilai('pekerjaan'), pekerjaan_nama: nilai('pekerjaan_nama'),
+      website: nilai('website')
+    };
+
+    /* ---- validation, same rules as the full form (PERLU) ---- */
+    if (!d.status) return tunjuk('Please choose how you are entering.');
+    if (!d.kategori) return tunjuk('Please choose your competition category.');
+    if (!d.p1_nama) return tunjuk('Player 1 full name is required.');
+    if (!d.p1_ic) return tunjuk('Player 1 NRIC or passport number is required.');
+    if (!d.p1_negara) return tunjuk('Player 1 country or nationality is required.');
+    if (!sahTarikh(d.p1_dob)) return tunjuk('Player 1 date of birth is required.');
+    if (!sahTelefon(d.p1_tel)) return tunjuk('Player 1 mobile number looks incomplete.');
+    if (!sahEmail(d.p1_email)) return tunjuk('Player 1 email address is required.');
+    if (!d.p1_ec_nama) return tunjuk('Player 1 emergency contact name is required.');
+    if (!sahTelefon(d.p1_ec_tel)) return tunjuk('Player 1 emergency contact phone looks incomplete.');
+    if (d.p2_tel && !sahTelefon(d.p2_tel)) return tunjuk('Player 2 mobile number looks incomplete.');
+    if (!d.bayaran_peserta) return tunjuk('Please choose how many players you are paying for.');
+    if (!d.bayaran_kaedah) return tunjuk('Please choose a payment method.');
+    if (!d.pengesahan) return tunjuk('Please tick the confirmation before submitting.');
+    if (!d.p1_tandatangan) return tunjuk('Player 1 signature is required.');
+    if (!d.p1_promosi) return tunjuk('Please choose Yes or No for promotional photos.');
+
+    var rekod = binaRekod(d);
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    function berjaya(ref){
+      document.getElementById('refNo').textContent = ref || '';
+      f.style.display = 'none';
+      document.getElementById('selesai').className = 'card done show';
+      window.scrollTo(0,0);
+    }
+    function gagal(m){
+      btn.disabled = false;
+      btn.textContent = 'Submit registration';
+      tunjuk(m || 'Could not submit just now. Please check your connection and try again, or WhatsApp the organiser on 011-7604 1769.');
+    }
+
+    /* Inside Apps Script: use the built-in runner. Hosted elsewhere: POST to /exec. */
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(res){ res && res.ok ? berjaya(res.ref) : gagal(); })
+        .withFailureHandler(function(){ gagal(); })
+        .simpanPendaftaran(rekod);
+      return;
+    }
+
+    if (TETAPAN.ENDPOINT) {
+      fetch(TETAPAN.ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(rekod)
+      })
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if (res && res.ok) { berjaya(res.ref); }
+          else if (res && res.duplicate) {
+            alert('You already registered with this NRIC or phone number. Your earlier reference is ' + res.ref + '.');
+            gagal('');
+          } else { gagal(''); }
+        })
+        .catch(function(){ gagal(''); });
+      return;
+    }
+
+    gagal('This page has no submission endpoint configured.');
+  });
+
+})();
+}
+</script>
+</body>
+</html>
