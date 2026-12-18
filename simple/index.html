@@ -48,6 +48,8 @@
   .ref{ font-size:26px; font-weight:800; letter-spacing:1px; margin:10px 0; color:var(--ok); }
   .foot{ margin-top:18px; text-align:center; color:var(--mut); font-size:13px; }
   .foot a{ color:var(--acc); text-decoration:none; font-weight:600; }
+  .notice{ background:#fff8e1; border:1px solid #f0d48a; border-radius:10px; padding:11px 13px;
+           font-size:14px; color:#5b4500; margin:0 0 14px; }
 </style>
 </head>
 <body>
@@ -65,6 +67,7 @@
       <ul>
         <li><b>Date:</b> 20 December 2026</li>
         <li><b>Venue:</b> Ampang Racquet Club (ARC), Lorong Damai 5, Kampung Datuk Keramat, 55000 Kuala Lumpur</li>
+        <li><b>Entry fee:</b> RM180 per team (2 players). Solo player: RM100.</li>
         <li><b>Questions / payment:</b> WhatsApp 011-7604 1769</li>
       </ul>
     </div>
@@ -155,12 +158,17 @@
 
     <div class="card">
       <h2>4. Payment record</h2>
+      <div class="notice">
+        <b>Entry fee update.</b> A technical issue (automation bug) briefly displayed the wrong entry
+        fee on this form. That has been fixed. The entry fee is <b>RM180 per team</b> (2 players), and
+        <b>RM100 for a solo player</b>.
+      </div>
       <div class="f">
         <label class="lb">Players registering</label>
-        <label class="opt"><input type="radio" name="bayaran_peserta" value="2 players x RM45 = RM90" required>
-          <span>2 players, both players of a complete pair</span></label>
-        <label class="opt"><input type="radio" name="bayaran_peserta" value="1 player x RM45 = RM45">
-          <span>1 player, one slot for a solo player</span></label>
+        <label class="opt"><input type="radio" name="bayaran_peserta" value="2 players x RM90 = RM180" required>
+          <span>2 players x RM90 = RM180<small>Both players of a complete pair</small></span></label>
+        <label class="opt"><input type="radio" name="bayaran_peserta" value="1 player x RM100 = RM100">
+          <span>1 player x RM100 = RM100<small>One slot for a solo player</small></span></label>
       </div>
       <div class="f">
         <label class="lb">Payment method</label>
